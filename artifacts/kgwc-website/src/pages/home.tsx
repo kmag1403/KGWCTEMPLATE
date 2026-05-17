@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, CheckCircle2, ChevronRight, Menu, X, ArrowRight, ShieldCheck, Sparkles, Droplet } from "lucide-react";
+import { Phone, Mail, MapPin, CheckCircle2, Menu, X, ArrowRight, ShieldCheck, Sparkles, Droplet, Home, Sun } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -48,10 +48,6 @@ const SERVICES = [
   }
 ];
 
-// Need to define icons that were missing
-function Home(props: any) { return <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinelinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> }
-function Sun(props: any) { return <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinelinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> }
-
 export default function HomePage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -92,6 +88,7 @@ export default function HomePage() {
             <button onClick={() => scrollToSection("about")} className={`transition-colors hover:text-secondary ${isScrolled ? "text-primary" : "text-white"}`}>About</button>
             <button onClick={() => scrollToSection("services")} className={`transition-colors hover:text-secondary ${isScrolled ? "text-primary" : "text-white"}`}>Services</button>
             <button onClick={() => scrollToSection("pricing")} className={`transition-colors hover:text-secondary ${isScrolled ? "text-primary" : "text-white"}`}>Pricing</button>
+            <button onClick={() => scrollToSection("contact")} className={`transition-colors hover:text-secondary ${isScrolled ? "text-primary" : "text-white"}`}>Contact</button>
             <a href={CONTACT_INFO.phoneLink} className={`flex items-center gap-2 font-bold px-5 py-2.5 rounded-full transition-all ${isScrolled ? "bg-primary text-white hover:bg-primary/90" : "bg-white text-primary hover:bg-gray-100"}`}>
               <Phone className="w-4 h-4" />
               {CONTACT_INFO.phone}
@@ -123,15 +120,18 @@ export default function HomePage() {
       </header>
 
       {/* HERO */}
-      <section id="hero" className="relative min-h-[90vh] flex items-center pt-20">
+      <section
+        id="hero"
+        className="relative min-h-[90vh] flex items-center pt-20"
+        style={{
+          backgroundImage: "url('https://images.unsplash.com/photo-1558444479-c84851218670?q=80&w=2070&auto=format&fit=crop')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1558444479-c84851218670?q=80&w=2070&auto=format&fit=crop" 
-            alt="Window cleaning" 
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-primary/80 mix-blend-multiply"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/50 to-transparent"></div>
+          <div className="absolute inset-0" style={{background: "rgba(26,54,93,0.78)"}}></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent"></div>
         </div>
 
         <div className="container relative z-10 mx-auto px-4 md:px-6">
@@ -222,13 +222,15 @@ export default function HomePage() {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl relative">
+              <div
+                className="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl relative"
+                style={{
+                  backgroundImage: "url('https://images.unsplash.com/photo-1621293954908-907159247fc8?q=80&w=2070&auto=format&fit=crop')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
                 <div className="absolute inset-0 bg-primary/10 mix-blend-multiply z-10"></div>
-                <img 
-                  src="https://images.unsplash.com/photo-1621293954908-907159247fc8?q=80&w=2070&auto=format&fit=crop" 
-                  alt="Professional traditional window cleaning" 
-                  className="w-full h-full object-cover"
-                />
               </div>
               <div className="absolute -bottom-10 -left-10 bg-primary text-white p-8 rounded-xl shadow-xl max-w-xs z-20">
                 <div className="font-serif text-5xl text-secondary mb-2">100%</div>
@@ -378,7 +380,7 @@ export default function HomePage() {
                 
                 <a href={CONTACT_INFO.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-4 group">
                   <div className="bg-[#25D366] text-white p-3 rounded-full group-hover:bg-[#128C7E] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinelinejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
                   </div>
                   <div>
                     <div className="text-sm text-gray-500 font-medium">WhatsApp</div>
@@ -408,12 +410,14 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="md:w-1/2 relative min-h-[400px]">
-              <img 
-                src="https://images.unsplash.com/photo-1527689638836-411945a2b57c?q=80&w=2000&auto=format&fit=crop" 
-                alt="Beautiful clean windows" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            <div
+              className="md:w-1/2 relative min-h-[400px]"
+              style={{
+                backgroundImage: "url('https://images.unsplash.com/photo-1527689638836-411945a2b57c?q=80&w=2000&auto=format&fit=crop')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+            >
               <div className="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
             </div>
 
@@ -449,7 +453,7 @@ export default function HomePage() {
         className="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#128C7E] text-white p-4 rounded-full shadow-2xl transition-transform hover:scale-110 flex items-center justify-center group"
         aria-label="Contact us on WhatsApp"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinelinejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
         <span className="absolute right-full mr-4 bg-white text-primary px-3 py-1.5 rounded-lg text-sm font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
           Message us for a quote
         </span>
