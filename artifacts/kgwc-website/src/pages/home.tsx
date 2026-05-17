@@ -283,62 +283,81 @@ export default function HomePage() {
             <p className="text-gray-300 text-lg">We believe in transparent, straightforward pricing. As every home is different, prices are given as a range. The final quote depends on access and condition.</p>
           </div>
 
-          <div className="overflow-x-auto pb-8">
-            <table className="w-full text-left border-collapse min-w-[800px]">
-              <thead>
-                <tr>
-                  <th className="p-4 border-b border-white/20 font-serif text-xl font-bold text-secondary">Service</th>
-                  <th className="p-4 border-b border-white/20 font-serif text-lg font-bold">Small<br/><span className="text-sm font-sans font-normal text-gray-400">1-2 bed / terrace</span></th>
-                  <th className="p-4 border-b border-white/20 font-serif text-lg font-bold">Medium<br/><span className="text-sm font-sans font-normal text-gray-400">3 bed semi</span></th>
-                  <th className="p-4 border-b border-white/20 font-serif text-lg font-bold">Large<br/><span className="text-sm font-sans font-normal text-gray-400">4 bed detached</span></th>
-                  <th className="p-4 border-b border-white/20 font-serif text-lg font-bold">Extra Large<br/><span className="text-sm font-sans font-normal text-gray-400">5+ bed / big access</span></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y border-white/10">
-                <tr className="hover:bg-white/5 transition-colors">
-                  <td className="p-4 py-6 font-medium">Full house clean<br/><span className="text-sm text-gray-400 font-normal">Outside windows + frames/sills + doors</span></td>
-                  <td className="p-4">£45–£60</td>
-                  <td className="p-4">£60–£80</td>
-                  <td className="p-4">£80–£110</td>
-                  <td className="p-4">£110–£150</td>
-                </tr>
-                <tr className="hover:bg-white/5 transition-colors">
-                  <td className="p-4 py-6 font-medium">Gutter clear</td>
-                  <td className="p-4">£60–£80</td>
-                  <td className="p-4">£80–£110</td>
-                  <td className="p-4">£110–£150</td>
-                  <td className="p-4">£150–£220</td>
-                </tr>
-                <tr className="hover:bg-white/5 transition-colors">
-                  <td className="p-4 py-6 font-medium">Fascia + soffit clean</td>
-                  <td className="p-4">£70–£95</td>
-                  <td className="p-4">£95–£130</td>
-                  <td className="p-4">£130–£170</td>
-                  <td className="p-4">£170–£240</td>
-                </tr>
-                <tr className="hover:bg-white/5 transition-colors">
-                  <td className="p-4 py-6 font-medium">Conservatory clean<br/><span className="text-sm text-gray-400 font-normal">Glass + frames</span></td>
-                  <td className="p-4">£35–£55</td>
-                  <td className="p-4">£55–£80</td>
-                  <td className="p-4">£80–£120</td>
-                  <td className="p-4">£120–£170</td>
-                </tr>
-                <tr className="hover:bg-white/5 transition-colors">
-                  <td className="p-4 py-6 font-medium">Conservatory roof clean</td>
-                  <td className="p-4">£60–£90</td>
-                  <td className="p-4">£90–£130</td>
-                  <td className="p-4">£130–£180</td>
-                  <td className="p-4">£180–£260</td>
-                </tr>
-                <tr className="hover:bg-white/5 transition-colors">
-                  <td className="p-4 py-6 font-medium">Solar panel clean<br/><span className="text-sm text-gray-400 font-normal">Up to 10 panels</span></td>
-                  <td className="p-4">£40–£60</td>
-                  <td className="p-4">£60–£85</td>
-                  <td className="p-4">£85–£120</td>
-                  <td className="p-4">£120–£170</td>
-                </tr>
-              </tbody>
-            </table>
+          {/* Size legend — shown above the cards */}
+          <div className="grid grid-cols-4 gap-2 mb-4 px-1">
+            {[
+              { label: "Small", sub: "1–2 bed / terrace" },
+              { label: "Medium", sub: "3 bed semi" },
+              { label: "Large", sub: "4 bed detached" },
+              { label: "XL", sub: "5+ bed / big access" },
+            ].map((s) => (
+              <div key={s.label} className="text-center">
+                <div className="font-bold text-secondary text-sm md:text-base">{s.label}</div>
+                <div className="text-gray-400 text-xs leading-tight hidden sm:block">{s.sub}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Service cards */}
+          <div className="flex flex-col gap-3">
+            {[
+              {
+                name: "Full house clean",
+                sub: "Outside windows + frames, sills & doors",
+                prices: ["£45–£60", "£60–£80", "£80–£110", "£110–£150"],
+              },
+              {
+                name: "Gutter clear",
+                sub: null,
+                prices: ["£60–£80", "£80–£110", "£110–£150", "£150–£220"],
+              },
+              {
+                name: "Fascia & soffit clean",
+                sub: null,
+                prices: ["£70–£95", "£95–£130", "£130–£170", "£170–£240"],
+              },
+              {
+                name: "Conservatory clean",
+                sub: "Glass + frames",
+                prices: ["£35–£55", "£55–£80", "£80–£120", "£120–£170"],
+              },
+              {
+                name: "Conservatory roof clean",
+                sub: null,
+                prices: ["£60–£90", "£90–£130", "£130–£180", "£180–£260"],
+              },
+              {
+                name: "Solar panel clean",
+                sub: "Up to 10 panels",
+                prices: ["£40–£60", "£60–£85", "£85–£120", "£120–£170"],
+              },
+            ].map((row, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.06 }}
+                className="bg-white/8 hover:bg-white/12 border border-white/15 rounded-2xl p-4 md:p-5 transition-colors"
+              >
+                <div className="mb-3">
+                  <span className="font-bold text-white text-base md:text-lg">{row.name}</span>
+                  {row.sub && (
+                    <span className="text-gray-400 text-sm ml-2">— {row.sub}</span>
+                  )}
+                </div>
+                <div className="grid grid-cols-4 gap-2">
+                  {row.prices.map((price, j) => (
+                    <div
+                      key={j}
+                      className="bg-white/10 rounded-xl py-2 px-1 text-center"
+                    >
+                      <span className="font-bold text-secondary text-xs sm:text-sm md:text-base">{price}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
           </div>
 
           <div className="mt-8 bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20">
